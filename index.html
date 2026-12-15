@@ -39,9 +39,10 @@ body{background:#e5edf8!important}
 #concours #calGrid .weekday{background:#24538c!important;color:white!important}
 #concours #calGrid>span:not(.weekday){background:white!important}
 #calToday{background:#123d78!important;color:white!important}
+#clubSplash{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 35%,#72caff 0%,#287ac7 48%,#123d78 100%);display:grid;place-items:center;pointer-events:none;animation:clubSplashOut .25s ease .7s forwards}#clubSplash img{width:min(62vw,250px);border-radius:24px;box-shadow:0 12px 40px #082a6755}@keyframes clubSplashOut{to{opacity:0;visibility:hidden}}@media(prefers-reduced-motion:reduce){#clubSplash{animation-duration:0s}}
 </style>
 </head>
-<body>
+<body><div id="clubSplash" aria-hidden="true"><img src="icon-512.png" alt=""></div>
 <header><div class="brand"><img src="icon-192.png?v=3" alt=""><div><h1>BUT DE SALLEBOEUF</h1><p>L'application du club de pétanque</p></div></div></header>
 <main><section id="login" class="card"><h2>Connexion privée — bêta</h2><form id="loginForm"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button class="primary">Se connecter</button></div></form><p id="loginStatus" role="status"></p></section><div id="privateApp" hidden>
 <section id="home" class="panel active">
