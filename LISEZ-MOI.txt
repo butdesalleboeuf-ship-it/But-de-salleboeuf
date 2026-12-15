@@ -1,0 +1,22 @@
+BUT DE SALLEBOEUF — prototype PWA
+================================
+
+CONTENU
+- index.html : interface interactive de démonstration
+- manifest.webmanifest : identité PWA
+- sw.js : cache hors-ligne de base
+- icon-192.png et icon-512.png : icônes provisoires
+- icon.svg : icône vectorielle provisoire
+
+INSTALLATION
+Cette application doit être publiée sur un hébergement HTTPS pour être installable.
+Après publication, ouvrir l'adresse dans Chrome sur Android puis :
+Menu ⋮ > Installer l'application (ou Ajouter à l'écran d'accueil).
+
+IMPORTANT
+Ceci est un prototype front-end. Il ne contient pas encore de serveur, de comptes,
+de connexion sécurisée, de données de membres, de notifications réelles, de météo
+connectée, ni de calendrier officiel. Ne pas y saisir de données personnelles.
+Les concours d'exemple ne sont pas des événements réels.
+L'icône est provisoire et ne remplace pas le logo officiel approuvé du club.
+Aucun hébergement ni publication n'est effectué par la création de ce ZIP.

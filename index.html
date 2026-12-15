@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d78">
+<meta name="description" content="L'application du club de pétanque BUT DE SALLEBOEUF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>BUT DE SALLEBOEUF</title>
+<style>
+:root{--blue:#123d78;--red:#d52b35;--ink:#17243a;--muted:#667085;--line:#e4e9f0;--bg:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--blue);color:white;padding:18px 16px 20px;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0002}
+.brand{display:flex;align-items:center;gap:12px;max-width:760px;margin:auto}.brand img{width:54px;height:54px}.brand h1{font-size:20px;line-height:1.15;margin:0}.brand p{margin:4px 0 0;font-size:13px;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:18px 14px 100px}.welcome{font-size:22px;font-weight:750;margin:4px 0 14px}
+.section-title{font-size:20px;margin:22px 2px 10px;color:var(--blue)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #182b4410}
+.item-title{font-weight:750;font-size:18px}.meta{color:var(--muted);font-size:15px;margin-top:3px}
+.tag{display:inline-block;background:#eaf1fb;color:var(--blue);border-radius:20px;padding:4px 9px;font-size:13px;font-weight:700;margin-top:8px}
+.empty{color:var(--muted);font-size:15px}
+button{font:inherit;border:0;border-radius:11px;padding:12px 15px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#edf1f7;color:var(--blue)}.danger{background:#fff0f0;color:#a21c25}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:3;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:#536176;flex:1;max-width:190px;padding:8px 4px;font-size:14px}
+nav button.active{color:var(--blue);background:#edf3fc}
+.panel{display:none}.panel.active{display:block}
+label{display:block;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd4e1;border-radius:10px;font:inherit;background:white}
+.big{font-size:19px}.notice{border-left:4px solid var(--red);padding:10px 12px;background:#fff7f7;border-radius:8px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 8px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="icon.svg" alt=""><div><h1>BUT DE SALLEBOEUF</h1><p>L'application du club de pétanque</p></div></div></header>
+<main>
+<section id="home" class="panel active">
+<div class="welcome">Bienvenue au club !</div>
+<div class="notice">Les concours et informations affichés ici sont des exemples de démonstration. Aucun calendrier officiel n'est encore connecté.</div>
+<h2 class="section-title">Prochains concours</h2>
+<div id="homeEvents"></div>
+<h2 class="section-title">Alertes</h2>
+<div class="card"><div class="item-title">Aucune nouvelle alerte</div><div class="meta">Les informations importantes du club apparaîtront ici.</div></div>
+<h2 class="section-title">CDC – Coupe des clubs</h2>
+<div class="card"><div class="item-title">Suivi des rencontres CDC</div><div class="meta">Dates, convocations, équipes et résultats seront regroupés dans cette rubrique.</div><div class="actions"><button class="secondary" onclick="show('club')">Voir Mon Club</button></div></div>
+</section>
+<section id="concours" class="panel">
+<h2 class="section-title">Concours</h2>
+<p class="empty">Calendrier de démonstration. Les dates réelles seront ajoutées après vérification auprès des sources officielles.</p>
+<div id="eventsList"></div>
+<div class="card"><div class="item-title">Ajouter un concours (aperçu)</div>
+<label for="eventName">Nom du concours</label><input id="eventName" placeholder="Ex. Concours de pétanque">
+<label for="eventDate">Date</label><input id="eventDate" type="date">
+<label for="eventPlace">Ville / lieu</label><input id="eventPlace" placeholder="Ville ou boulodrome">
+<div class="actions"><button class="primary" onclick="addEvent()">Ajouter à cette démonstration</button></div>
+</div>
+</section>
+<section id="club" class="panel">
+<h2 class="section-title">Mon Club</h2>
+<div class="card"><div class="item-title">Les membres</div><div class="meta">Annuaire des licenciés — accessible après mise en place des comptes sécurisés.</div></div>
+<div class="card"><div class="item-title">Équipes et convocations</div><div class="meta">Compositions, réponses présent / absent et suivi des joueurs.</div></div>
+<div class="card"><div class="item-title">Résultats et palmarès</div><div class="meta">Résultats des équipes et des joueurs du club.</div></div>
+<div class="card"><div class="item-title">Photos et documents</div><div class="meta">Albums du club et documents à consulter.</div></div>
+<div class="card"><div class="item-title">Covoiturage</div><div class="meta">Proposer ou rechercher une place pour les concours.</div></div>
+</section>
+<section id="menu" class="panel">
+<h2 class="section-title">Menu</h2>
+<div class="card"><div class="item-title">Météo</div><div class="meta">Prévisions selon la ville choisie ou le lieu du concours — connexion météo à ajouter.</div></div>
+<div class="card"><div class="item-title">Contacter les administrateurs</div><div class="meta">Messagerie confidentielle à mettre en place avec les comptes sécurisés.</div></div>
+<div class="card"><div class="item-title">Aide et accessibilité</div><div class="meta">Une interface simple, lisible et adaptée à tous les membres.</div><div class="actions"><button class="secondary" onclick="document.body.classList.toggle('large')">Agrandir le texte</button></div></div>
+<div class="card"><div class="item-title">À propos</div><div class="meta">Version prototype — les données réelles et les accès privés ne sont pas encore activés.</div></div>
+</section>
+<footer>Prototype de BUT DE SALLEBOEUF · Version de démonstration</footer>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="show('home')">⌂<br>Accueil</button>
+<button data-page="concours" onclick="show('concours')">◷<br>Concours</button>
+<button data-page="club" onclick="show('club')">♟<br>Mon Club</button>
+<button data-page="menu" onclick="show('menu')">☰<br>Menu</button>
+</nav>
+<script>
+let events = [
+ {name:"Exemple : concours départemental",date:"",place:"Gironde",type:"Exemple fictif"}
+];
+function renderEvents(){
+ const html=events.length?events.map(e=>`<div class="card"><div class="item-title">${esc(e.name)}</div><div class="meta">${e.date?new Date(e.date+"T12:00:00").toLocaleDateString("fr-FR"):"Date à confirmer"} · ${esc(e.place||"Lieu à confirmer")}</div><span class="tag">${esc(e.type||"Concours")}</span></div>`).join(""):'<div class="card empty">Aucun concours enregistré pour le moment.</div>';
+ document.getElementById("eventsList").innerHTML=html; document.getElementById("homeEvents").innerHTML=html;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addEvent(){let name=document.getElementById("eventName").value.trim(),date=document.getElementById("eventDate").value,place=document.getElementById("eventPlace").value.trim();if(!name){alert("Indique le nom du concours.");return;}events.push({name,date,place,type:"Ajout local"});renderEvents();document.getElementById("eventName").value="";document.getElementById("eventDate").value="";document.getElementById("eventPlace").value="";alert("Ajouté à cette démonstration uniquement.");}
+function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo(0,0);}
+document.querySelector("button.secondary")?.addEventListener("click",()=>{});
+renderEvents();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
