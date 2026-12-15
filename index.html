@@ -29,7 +29,7 @@ nav button.active{color:var(--blue);background:#edf3fc}
 label{display:block;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd4e1;border-radius:10px;font:inherit;background:white}
 .big,.large{font-size:19px}[hidden]{display:none!important}.notice{border-left:4px solid var(--red);padding:10px 12px;background:#fff7f7;border-radius:8px}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 8px}
-</style>
+header{border-bottom:5px solid var(--red);background:linear-gradient(100deg,#123d78 0%,#123d78 75%,#a51e30 100%)}.registration{background:var(--red);color:white}.large button{font-size:19px}.large .meta{font-size:18px}</style>
 </head>
 <body>
 <header><div class="brand"><img src="icon.svg" alt=""><div><h1>BUT DE SALLEBOEUF</h1><p>L'application du club de pétanque</p></div></div></header>
@@ -47,12 +47,12 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 8px}
 <section id="concours" class="panel">
 <h2 class="section-title">Concours</h2>
 <p class="empty">Calendrier de démonstration. Les dates réelles seront ajoutées après vérification auprès des sources officielles.</p>
-<div id="eventsList"></div>
+<label for="filterMonth">Mois du concours</label><input id="filterMonth" type="month"><label for="filterText">Rechercher une ville ou un concours</label><input id="filterText" type="search"><label for="filterCategory">Catégorie</label><select id="filterCategory"><option value="">Toutes</option><option>Qualification</option><option>Concours</option><option>CDC</option><option>Provençal</option><option>Promotion</option><option>Ouvert à tous</option><option>Fête</option></select><div id="eventsList"></div>
 <div class="card"><div class="item-title">Ajouter un événement de test</div>
 <label for="eventName">Nom du concours</label><input id="eventName" placeholder="Ex. Concours de pétanque">
 <label for="eventDate">Date</label><input id="eventDate" type="date">
 <label for="eventPlace">Ville / lieu</label><input id="eventPlace" placeholder="Ville ou boulodrome">
-<label for="category">Catégorie</label><select id="category"><option>Qualification</option><option>Concours</option><option>CDC</option><option>Alerte</option></select><div class="actions"><button class="primary" onclick="addEvent()">Publier le test</button></div>
+<label for="category">Catégorie</label><select id="category"><option>Qualification</option><option>Concours</option><option>CDC</option><option>Alerte</option><option>Provençal</option><option>Promotion</option><option>Ouvert à tous</option><option>Fête</option></select><div class="actions"><button class="primary" onclick="addEvent()">Publier le test</button></div>
 </div>
 </section>
 <section id="club" class="panel">
