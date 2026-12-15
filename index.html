@@ -63,6 +63,12 @@ nav button.active{background:#ffd6ad;color:#71360e}
 #concours .cal-head button{background:#ffd6ad!important;color:#71360e!important}
 button[onclick="addEvent()"]{background:#a84b12;color:white}
 #homeEvents .primary,#cdcList .primary{background:#c92535;color:white}
+#privateApp .card[data-event-type="Qualification"]{background:#e1ebff!important;border-left:5px solid #123d78!important}#privateApp .card[data-event-type="Qualification"] .item-title{color:#123d78!important}
+#privateApp .card[data-event-type="Concours"]{background:#ffebc9!important;border-left:5px solid #85450b!important}#privateApp .card[data-event-type="Concours"] .item-title{color:#85450b!important}
+#privateApp .card[data-event-type="Entraînement"]{background:#dcefe1!important;border-left:5px solid #245c35!important}#privateApp .card[data-event-type="Entraînement"] .item-title{color:#245c35!important}
+#privateApp .card[data-event-type="CDC"]{background:#eee1fa!important;border-left:5px solid #61368c!important}#privateApp .card[data-event-type="CDC"] .item-title{color:#61368c!important}
+#privateApp .card[data-event-type="CDC – Amical"]{background:#d9f1f3!important;border-left:5px solid #17616a!important}#privateApp .card[data-event-type="CDC – Amical"] .item-title{color:#17616a!important}
+#privateApp .card[data-event-type="Alerte"]{background:#ffe0e0!important;border-left:5px solid #a51e2d!important}#privateApp .card[data-event-type="Alerte"] .item-title{color:#a51e2d!important}
 </style>
 </head>
 <body><div id="clubSplash" aria-hidden="true"><img src="icon-512.png" alt=""></div>
@@ -119,5 +125,5 @@ function clubDrawerOpen(open){if(open&&document.getElementById('privateApp').hid
 function clubNavigate(page,target){clubDrawerOpen(false);window.show(page);requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:'center'}))}
 const syncDrawer=()=>{const locked=document.getElementById('privateApp').hidden;document.getElementById('clubBell').hidden=locked;document.getElementById('ownerMenu').hidden=locked||document.getElementById('eventName').closest('.card').hidden;if(locked)clubDrawerOpen(false)};
 const observer=new MutationObserver(syncDrawer);observer.observe(document.getElementById('privateApp'),{attributes:true,attributeFilter:['hidden']});observer.observe(document.getElementById('eventName').closest('.card'),{attributes:true,attributeFilter:['hidden']});syncDrawer();document.addEventListener('keydown',e=>{if(e.key==='Escape')clubDrawerOpen(false)});
-</script><script type="module" src="./beta.js?v=28"></script>
+</script><script type="module" src="./beta.js?v=30"></script>
 <script type="module" src="./ameliorations.js?v=15"></script></body></html>
