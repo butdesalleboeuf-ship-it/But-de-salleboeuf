@@ -29,8 +29,16 @@ nav button.active{color:var(--blue);background:#edf3fc}
 label{display:block;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd4e1;border-radius:10px;font:inherit;background:white}
 .big,.large{font-size:19px}[hidden]{display:none!important}.notice{border-left:4px solid var(--red);padding:10px 12px;background:#fff7f7;border-radius:8px}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 8px}
-body{background:#c5d9f2!important}#concours>.card{background:#b8cfea!important}#concours .cal-head{background:#123d78!important;color:white!important;padding:8px;border-radius:10px}#concours .cal-grid button{background:#dbe9fb!important}#concours .cal-grid button.weekend{background:#f7d1d6!important}#concours .cal-grid button[aria-pressed=true]{background:#123d78!important;color:white!important}#concours .cal-grid .weekday{background:#24538c!important;color:white!important}#calToday{background:#123d78!important;color:white!important}
-#concours .cal-grid button,#concours .cal-grid button.weekend{background:#fff!important;color:#17243a!important}#concours .cal-grid button:has(.cal-dots),#concours .cal-grid button.has-event{background:#dbe9fb!important;color:#123d78!important}#concours .cal-grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #123d78!important}#concours .cal-grid button[aria-pressed=true] .cal-dots{color:#123d78!important}#concours .cal-grid>span:not(.weekday){background:#fff!important}
+body{background:#e5edf8!important}
+#concours>.card{background:#dce8f7!important}
+#concours .cal-head{background:#123d78!important;color:white!important;padding:8px;border-radius:10px}
+#concours #calGrid button{background:white!important;color:#17243a!important}
+#concours #calGrid button:has(.cal-dots){background:#b9d5fa!important;color:#123d78!important}
+#concours #calGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #123d78!important}
+#concours #calGrid .cal-dots{color:#123d78!important}
+#concours #calGrid .weekday{background:#24538c!important;color:white!important}
+#concours #calGrid>span:not(.weekday){background:white!important}
+#calToday{background:#123d78!important;color:white!important}
 </style>
 </head>
 <body>
@@ -81,4 +89,4 @@ body{background:#c5d9f2!important}#concours>.card{background:#b8cfea!important}#
 <button data-page="menu" onclick="show('menu')">☰<br>Menu</button>
 </nav>
 <script type="module" src="./beta.js"></script>
-<script type="module" src="./ameliorations.js?v=12"></script></body></html>
+<script type="module" src="./ameliorations.js?v=15"></script></body></html>
