@@ -125,5 +125,5 @@ function clubDrawerOpen(open){if(open&&document.getElementById('privateApp').hid
 function clubNavigate(page,target){clubDrawerOpen(false);window.show(page);requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:'center'}))}
 const syncDrawer=()=>{const locked=document.getElementById('privateApp').hidden;document.getElementById('clubBell').hidden=locked;document.getElementById('ownerMenu').hidden=locked||document.getElementById('eventName').closest('.card').hidden;if(locked)clubDrawerOpen(false)};
 const observer=new MutationObserver(syncDrawer);observer.observe(document.getElementById('privateApp'),{attributes:true,attributeFilter:['hidden']});observer.observe(document.getElementById('eventName').closest('.card'),{attributes:true,attributeFilter:['hidden']});syncDrawer();document.addEventListener('keydown',e=>{if(e.key==='Escape')clubDrawerOpen(false)});
-</script><script type="module" src="./beta.js?v=30"></script>
+</script><script type="module" src="./beta.js?v=31"></script>
 <script type="module" src="./ameliorations.js?v=15"></script></body></html>
