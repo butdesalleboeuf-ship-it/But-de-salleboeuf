@@ -64,10 +64,10 @@ header .brand{justify-content:space-between;gap:8px}header .brand h1{font-size:c
 <p class="empty">Calendrier de démonstration. Les dates réelles seront ajoutées après vérification auprès des sources officielles.</p>
 <div id="eventsList"></div>
 <div class="card"><div class="item-title">Ajouter un événement de test</div>
-<label for="eventName">Nom du concours</label><input id="eventName" placeholder="Ex. Concours de pétanque">
+<input id="eventName" type="hidden">
 <label for="eventDate">Date</label><input id="eventDate" type="date">
 <label for="eventPlace">Ville / lieu</label><input id="eventPlace" placeholder="Ville ou boulodrome">
-<label for="category">Catégorie</label><select id="category"><option>Qualification</option><option>Concours</option><option>CDC</option><option>Alerte</option></select><div class="actions"><button class="primary" onclick="addEvent()">Publier le test</button></div>
+<label for="category">Catégorie</label><select id="category"><option>Qualification</option><option>Concours</option><option>CDC</option><option>Alerte</option><option>Entraînement</option></select><div class="actions"><button class="primary" onclick="addEvent()">Publier le test</button></div>
 </div>
 </section>
 <section id="club" class="panel">
@@ -95,9 +95,10 @@ header .brand{justify-content:space-between;gap:8px}header .brand h1{font-size:c
 <button data-page="menu" onclick="clubDrawerOpen(true)">☰<br>Menu</button>
 </nav>
 <script>
+document.getElementById('category').addEventListener('change',()=>{const p=document.getElementById('eventPlace');if(document.getElementById('category').value==='Entraînement')p.value='Terrain de foot – Salleboeuf';else if(p.value==='Terrain de foot – Salleboeuf')p.value='';});
 function clubDrawerOpen(open){if(open&&document.getElementById('privateApp').hidden)return;document.getElementById('clubDrawer').hidden=!open;document.getElementById('clubShade').hidden=!open;document.getElementById('clubMenuToggle')?.setAttribute('aria-expanded',String(open))}
 function clubNavigate(page,target){clubDrawerOpen(false);window.show(page);requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:'center'}))}
 const syncDrawer=()=>{const locked=document.getElementById('privateApp').hidden;document.getElementById('clubBell').hidden=locked;document.getElementById('ownerMenu').hidden=locked||document.getElementById('eventName').closest('.card').hidden;if(locked)clubDrawerOpen(false)};
 const observer=new MutationObserver(syncDrawer);observer.observe(document.getElementById('privateApp'),{attributes:true,attributeFilter:['hidden']});observer.observe(document.getElementById('eventName').closest('.card'),{attributes:true,attributeFilter:['hidden']});syncDrawer();document.addEventListener('keydown',e=>{if(e.key==='Escape')clubDrawerOpen(false)});
-</script><script type="module" src="./beta.js?v=24"></script>
+</script><script type="module" src="./beta.js?v=26"></script>
 <script type="module" src="./ameliorations.js?v=15"></script></body></html>
