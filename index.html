@@ -67,7 +67,7 @@ header .brand{justify-content:space-between;gap:8px}header .brand h1{font-size:c
 <input id="eventName" type="hidden">
 <label for="eventDate">Date</label><input id="eventDate" type="date">
 <label for="eventPlace">Ville / lieu</label><input id="eventPlace" placeholder="Ville ou boulodrome">
-<label for="category">Catégorie</label><select id="category"><option>Qualification</option><option>Concours</option><option>CDC</option><option>Alerte</option><option>Entraînement</option></select><div class="actions"><button class="primary" onclick="addEvent()">Publier le test</button></div>
+<label for="category">Catégorie</label><select id="category"><option>Qualification</option><option>Concours</option><option>CDC</option><option>CDC – Amical</option><option>Alerte</option><option>Entraînement</option></select><div class="actions"><button class="primary" onclick="addEvent()">Publier le test</button></div>
 </div>
 </section>
 <section id="club" class="panel">
@@ -100,5 +100,5 @@ function clubDrawerOpen(open){if(open&&document.getElementById('privateApp').hid
 function clubNavigate(page,target){clubDrawerOpen(false);window.show(page);requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:'center'}))}
 const syncDrawer=()=>{const locked=document.getElementById('privateApp').hidden;document.getElementById('clubBell').hidden=locked;document.getElementById('ownerMenu').hidden=locked||document.getElementById('eventName').closest('.card').hidden;if(locked)clubDrawerOpen(false)};
 const observer=new MutationObserver(syncDrawer);observer.observe(document.getElementById('privateApp'),{attributes:true,attributeFilter:['hidden']});observer.observe(document.getElementById('eventName').closest('.card'),{attributes:true,attributeFilter:['hidden']});syncDrawer();document.addEventListener('keydown',e=>{if(e.key==='Escape')clubDrawerOpen(false)});
-</script><script type="module" src="./beta.js?v=26"></script>
+</script><script type="module" src="./beta.js?v=27"></script>
 <script type="module" src="./ameliorations.js?v=15"></script></body></html>
