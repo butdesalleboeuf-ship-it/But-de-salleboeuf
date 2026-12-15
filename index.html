@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123d78">
+<meta name="theme-color" content="#142b49">
 <meta name="description" content="L'application du club de pétanque BUT DE SALLEBOEUF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -44,6 +44,25 @@ body{background:#e5edf8!important}
 #clubMenuToggle{display:none!important}
 header .brand{justify-content:space-between;gap:8px}header .brand h1{font-size:clamp(16px,5vw,22px);flex:1;text-align:center}#clubBell{background:transparent;color:white;padding:10px;display:grid;place-items:center;flex-shrink:0}header{border-bottom:4px solid #d52b35}
 #homeEvents:empty::after,#alertsList:empty::after,#cdcList:empty::after{display:block;color:#667085;font-size:15px;padding:8px 0 16px}#homeEvents:empty::after{content:"Aucun concours prévu pour le moment."}#alertsList:empty::after{content:"Aucune alerte en cours."}#cdcList:empty::after{content:"Aucune rencontre prévue pour le moment."}
+/* Palette orange validée */
+:root{--blue:#142b49;--red:#c92535;--ink:#202c3b;--muted:#66594f;--line:#e6d5c3;--bg:#f4e5d4}
+body{background:#f4e5d4!important}
+header,#clubDrawer .drawerHead{background:#142b49}
+.card{background:#fffaf5;border-color:#e6d5c3}
+#concours>.card{background:#faeddf!important}
+#concours .cal-head,#calToday{background:#142b49!important;color:white!important}
+#concours #calGrid .weekday{background:#99501f!important;color:white!important}
+#concours #calGrid button:has(.cal-dots){background:#ffd6ad!important;color:#71360e!important}
+#alertsList .card{background:#ffead5;border-color:#e8bc91}
+#homeEvents .card,#cdcList .card{background:#fffaf5;border-color:#e6d5c3}
+#home h2:nth-of-type(2),#clubDrawer summary{color:#884019}
+.secondary{background:#f8dfc7;color:#71360e}
+nav button.active{background:#ffd6ad;color:#71360e}
+#clubDrawer details button,#clubDrawer .pendingItem{background:#fff2e5}
+#eventsList .card{background:#fffaf5!important}
+#concours .cal-head button{background:#ffd6ad!important;color:#71360e!important}
+button[onclick="addEvent()"]{background:#a84b12;color:white}
+#homeEvents .primary,#cdcList .primary{background:#c92535;color:white}
 </style>
 </head>
 <body><div id="clubSplash" aria-hidden="true"><img src="icon-512.png" alt=""></div>
