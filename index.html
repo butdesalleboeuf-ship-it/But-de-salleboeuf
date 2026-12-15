@@ -33,9 +33,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 8px}
 </head>
 <body>
 <header><div class="brand"><img src="icon.svg" alt=""><div><h1>BUT DE SALLEBOEUF</h1><p>L'application du club de pétanque</p></div></div></header>
-<main>
+<main><section id="login" class="card"><h2>Connexion privée — bêta</h2><form id="loginForm"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button class="primary">Se connecter</button></div></form><p id="loginStatus" role="status"></p></section><div id="privateApp" hidden>
 <section id="home" class="panel active">
-<div class="welcome">Bienvenue au club !</div>
+<div class="welcome">Bienvenue au club !</div><button class="secondary" onclick="logout()">Déconnexion</button>
 <div class="notice">Les concours et informations affichés ici sont des exemples de démonstration. Aucun calendrier officiel n'est encore connecté.</div>
 <h2 class="section-title">Prochains concours</h2>
 <div id="homeEvents"></div>
@@ -48,11 +48,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 8px}
 <h2 class="section-title">Concours</h2>
 <p class="empty">Calendrier de démonstration. Les dates réelles seront ajoutées après vérification auprès des sources officielles.</p>
 <div id="eventsList"></div>
-<div class="card"><div class="item-title">Ajouter un concours (aperçu)</div>
+<div class="card"><div class="item-title">Ajouter un événement de test</div>
 <label for="eventName">Nom du concours</label><input id="eventName" placeholder="Ex. Concours de pétanque">
 <label for="eventDate">Date</label><input id="eventDate" type="date">
 <label for="eventPlace">Ville / lieu</label><input id="eventPlace" placeholder="Ville ou boulodrome">
-<div class="actions"><button class="primary" onclick="addEvent()">Ajouter à cette démonstration</button></div>
+<label for="category">Catégorie</label><select id="category"><option>Qualification</option><option>Concours</option><option>CDC</option><option>Alerte</option></select><div class="actions"><button class="primary" onclick="addEvent()">Publier le test</button></div>
 </div>
 </section>
 <section id="club" class="panel">
@@ -70,27 +70,13 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 8px}
 <div class="card"><div class="item-title">Aide et accessibilité</div><div class="meta">Une interface simple, lisible et adaptée à tous les membres.</div><div class="actions"><button class="secondary" onclick="document.body.classList.toggle('large')">Agrandir le texte</button></div></div>
 <div class="card"><div class="item-title">À propos</div><div class="meta">Version prototype — les données réelles et les accès privés ne sont pas encore activés.</div></div>
 </section>
-<footer>Prototype de BUT DE SALLEBOEUF · Version de démonstration</footer>
-</main>
-<nav>
+<footer>BUT DE SALLEBOEUF · Bêta privée</footer>
+</div></main>
+<nav hidden style="display:none">
 <button class="active" data-page="home" onclick="show('home')">⌂<br>Accueil</button>
 <button data-page="concours" onclick="show('concours')">◷<br>Concours</button>
 <button data-page="club" onclick="show('club')">♟<br>Mon Club</button>
 <button data-page="menu" onclick="show('menu')">☰<br>Menu</button>
 </nav>
-<script>
-let events = [
- {name:"Exemple : concours départemental",date:"",place:"Gironde",type:"Exemple fictif"}
-];
-function renderEvents(){
- const html=events.length?events.map(e=>`<div class="card"><div class="item-title">${esc(e.name)}</div><div class="meta">${e.date?new Date(e.date+"T12:00:00").toLocaleDateString("fr-FR"):"Date à confirmer"} · ${esc(e.place||"Lieu à confirmer")}</div><span class="tag">${esc(e.type||"Concours")}</span></div>`).join(""):'<div class="card empty">Aucun concours enregistré pour le moment.</div>';
- document.getElementById("eventsList").innerHTML=html; document.getElementById("homeEvents").innerHTML=html;
-}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function addEvent(){let name=document.getElementById("eventName").value.trim(),date=document.getElementById("eventDate").value,place=document.getElementById("eventPlace").value.trim();if(!name){alert("Indique le nom du concours.");return;}events.push({name,date,place,type:"Ajout local"});renderEvents();document.getElementById("eventName").value="";document.getElementById("eventDate").value="";document.getElementById("eventPlace").value="";alert("Ajouté à cette démonstration uniquement.");}
-function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo(0,0);}
-document.querySelector("button.secondary")?.addEventListener("click",()=>{});
-renderEvents();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script>
+<script type="module" src="./beta.js"></script>
 </body></html>
