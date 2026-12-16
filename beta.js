@@ -78,6 +78,9 @@ function editClubMember(m){if(profile?.role!=='proprietaire'||m.role==='propriet
 window.openBetaInvites=()=>{
  if(profile?.role!=='proprietaire'){alert('Réservé au propriétaire.');return;}
  const d=dialog('betaInviteDialog','Invitations bêta');
+ const heading=d.querySelector('h2');heading.style.paddingRight='48px';
+ const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Fermer les invitations');close.style.cssText='position:absolute;top:8px;right:8px;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:12px;background:#f4eee8;color:#17243a;font-size:32px;line-height:1;cursor:pointer';close.onclick=()=>d.close();d.prepend(close);
+
  const p=document.createElement('p');p.textContent='Gratuit · Usage unique · 48 heures. Les droits admin testeur restent provisoirement limités aux droits membre.';d.append(p);
  const select=document.createElement('select');for(const [v,t] of [['membre','Testeur'],['admin','Admin testeur']]){const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o)}d.append(select);
  const b=action(d,'Créer le lien bêta',async()=>{
