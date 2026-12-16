@@ -1,5 +1,26 @@
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 const db=createClient('https://wreaylfnbgzcsxwnemtx.supabase.co','sb_publishable_leV36fR-EsIq3GdFVqSBbA_LXB9wiZN');
+
+// Turnstile: a fresh token for each authentication attempt.
+let turnstileLoad;
+async function captchaToken(){
+ if(!turnstileLoad)turnstileLoad=new Promise((resolve,reject)=>{
+  if(window.turnstile){resolve();return;}
+  const script=document.createElement('script');
+  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.onload=resolve;script.onerror=()=>{turnstileLoad=null;reject(new Error('Protection indisponible'));};
+  document.head.append(script);
+ });
+ await turnstileLoad;
+ return new Promise((resolve,reject)=>{
+  const host=document.createElement('div');host.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;background:white;border-radius:8px';document.body.append(host);
+  let id,done=false;
+  const finish=(error,token)=>{if(done)return;done=true;clearTimeout(timer);if(id!==undefined)window.turnstile.remove(id);host.remove();error?reject(error):resolve(token);};
+  const timer=setTimeout(()=>finish(new Error('Vérification trop longue')),60000);
+  try{id=window.turnstile.render(host,{sitekey:'0x4AAAAAAGyq1CMD3N0rXTJ1',callback:t=>finish(null,t),'error-callback':()=>finish(new Error('Vérification impossible')),'expired-callback':()=>finish(new Error('Vérification expirée'))});}catch(e){finish(e);}
+ });
+}
+
 const $=id=>document.getElementById(id);
 let profile=null,events=[],responses=[],masked=[],notices=[];
 const status=t=>{$('loginStatus').textContent=t};
@@ -9,7 +30,7 @@ window.show=id=>{document.querySelectorAll('.panel').forEach(p=>p.classList.togg
 function card(e){const c=document.createElement('div');c.className='card';c.dataset.eventType=['Entraînement','CDC – Amical'].includes(e.titre)?e.titre:e.categorie;const palette={'Qualification':['#e1ebff','#123d78'],'Concours':['#ffebc9','#85450b'],'Entraînement':['#dcefe1','#245c35'],'CDC':['#eee1fa','#61368c'],'CDC – Amical':['#d9f1f3','#17616a'],'Alerte':['#ffe0e0','#a51e2d']};const colors=palette[c.dataset.eventType];if(colors){c.style.setProperty('background',colors[0],'important');c.style.setProperty('border-left','5px solid '+colors[1],'important');}const h=document.createElement('div');h.className='item-title';if(colors)h.style.setProperty('color',colors[1],'important');h.textContent=e.titre;c.append(h);c.style.position='relative';h.style.paddingRight='48px';const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Gérer '+e.titre);x.style.cssText='position:absolute;right:8px;top:8px;color:#c91e32;background:#fff0f1;min-width:44px;min-height:44px;font-size:24px;padding:4px';x.onclick=()=>manageEvent(e);c.append(x);const m=document.createElement('div');m.className='meta';m.textContent=e.date_evenement+' · '+e.lieu+' · '+e.categorie;c.append(m);if(e.categorie!=='Alerte'){const a=document.createElement('div');a.className='actions';for(const [v,label] of [['interesse','Intéressé / Inscription'],['non_interesse','Non intéressé']]){const b=document.createElement('button');b.className=v==='interesse'?'primary':'secondary';b.textContent=label+(responses.some(r=>r.evenement_id===e.id&&r.membre_id===profile.id&&r.statut===v)?' ✓':'');b.onclick=async()=>{const {error}=await db.from('inscriptions').upsert({evenement_id:e.id,membre_id:profile.id,statut:v});if(error)return fail(error);await refresh()};a.append(b)}c.append(a);if(profile.role==='proprietaire'){const p=document.createElement('p');p.textContent='Intéressés : '+responses.filter(r=>r.evenement_id===e.id&&r.statut==='interesse').length;c.append(p)}}return c}
 async function refresh(){if(!profile)return;const [a,b,c,d]=await Promise.all([db.from('evenements').select('*').order('date_evenement'),db.from('inscriptions').select('*'),db.from('evenements_masques').select('evenement_id'),db.from('notifications_club').select('*').order('created_at',{ascending:false})]);if(a.error||b.error||c.error||d.error)return fail(a.error||b.error||c.error||d.error);masked=c.data.map(x=>x.evenement_id);events=a.data;responses=b.data;notices=d.data;const visible=events.filter(e=>!masked.includes(e.id));updateBell();$('eventsList').replaceChildren(...visible.map(card));$('homeEvents').replaceChildren(...visible.filter(e=>e.categorie==='Qualification').map(card));for(const [id,cat] of [['alertsList','Alerte'],['cdcList','CDC']]){const el=$(id);if(el)el.replaceChildren(...visible.filter(e=>e.categorie===cat).map(card))}}
 async function enter(session){lock();if(!session)return;const {data,error}=await db.from('membres').select('id,role,actif').eq('id',session.user.id).maybeSingle();if(error||!data?.actif){status('Accès non autorisé ou profil non activé.');await db.auth.signOut();return}profile=data; if($('manageMembersButton'))$('manageMembersButton').hidden=profile.role!=='proprietaire';$('login').hidden=true;$('privateApp').hidden=false;document.querySelector('nav').style.display='flex';$('eventName').closest('.card').hidden=profile.role!=='proprietaire';await refresh()}
-$('loginForm').onsubmit=async e=>{e.preventDefault();status('Connexion…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('password').value='';if(error)return status('Connexion impossible. Vérifie tes identifiants.');await enter(data.session)};
+$('loginForm').onsubmit=async e=>{e.preventDefault();status('Connexion…');let captchaTokenValue;try{captchaTokenValue=await captchaToken()}catch(e){return status('Vérification de sécurité impossible. Réessaie.')}const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value,options:{captchaToken:captchaTokenValue}});$('password').value='';if(error)return status('Connexion impossible. Vérifie tes identifiants.');await enter(data.session)};
 window.logout=async()=>{await db.auth.signOut();lock();status('Déconnecté.')};
 let publishing=false;
 window.addEvent=async()=>{if(profile?.role!=='proprietaire'||publishing)return;const titre=$('category').value,date_evenement=$('eventDate').value,lieu=$('eventPlace').value.trim(),categorie=titre==='Entraînement'?'Alerte':titre==='CDC – Amical'?'CDC':titre;if(!titre||!date_evenement||!lieu)return alert('Remplis tous les champs.');const btn=document.querySelector('button[onclick="addEvent()"]');publishing=true;const label=btn?.textContent;if(btn){btn.disabled=true;btn.textContent='Publication en cours…'}try{const {data,error:checkError}=await db.from('evenements').select('id').eq('titre',titre).eq('date_evenement',date_evenement).eq('lieu',lieu).eq('categorie',categorie).limit(1);if(checkError)return fail(checkError);if(data.length)return alert('Cet événement existe déjà.');const {error}=await db.from('evenements').insert({titre,date_evenement,lieu,categorie});if(error)return fail(error);$('eventDate').value='';$('eventPlace').value=titre==='Entraînement'?'Terrain de foot – Salleboeuf':'';window.show('home');document.getElementById('publishSuccess')?.remove();const msg=document.createElement('div');msg.id='publishSuccess';msg.setAttribute('role','status');msg.textContent='✓ Événement ajouté avec succès';msg.style.cssText='background:#e5f5e9;color:#176332;padding:14px;border-radius:10px;margin:12px 0;font-weight:bold';$('home').prepend(msg);setTimeout(()=>msg.remove(),6000);await refresh()}catch(e){fail(e)}finally{publishing=false;if(btn){btn.disabled=false;btn.textContent=label}}};
@@ -35,7 +56,7 @@ async function startClub(){
   if(existing||!session.user.is_anonymous){history.replaceState(null,'',location.pathname+location.search);await enter(session);alert('Un compte existe déjà sur ce navigateur. Invitation non utilisée.');return;}
  }else{
   status('Activation de ton accès bêta…');
-  const result=await db.auth.signInAnonymously();
+  let captchaTokenValue;try{captchaTokenValue=await captchaToken()}catch(e){status('Vérification de sécurité impossible. Réessaie.');return;}const result=await db.auth.signInAnonymously({options:{captchaToken:captchaTokenValue}});
   if(result.error){status('Activation indisponible. Contacte le responsable du club.');return;}
   session=result.data.session;
  }
