@@ -131,9 +131,10 @@ nav button.active{background:#d8e6f8;color:#142b49}
 </section>
 <dialog id="eventEditor" aria-labelledby="eventEditorTitle"><div class="event-editor-heading"><h2 id="eventEditorTitle">Ajouter un événement</h2><button type="button" class="event-close" aria-label="Fermer" onclick="document.getElementById('eventEditor').close()">×</button></div><div class="card" hidden>
 <input id="eventName" type="hidden">
+<label for="category">Catégorie</label><select id="category"><option>Qualification</option><option>Concours</option><option>CDC</option><option>CDC – Amical</option><option>Alerte</option><option>Entraînement</option></select>
 <label for="eventDate">Date</label><input id="eventDate" type="date">
 <label for="eventPlace">Ville / lieu</label><input id="eventPlace" placeholder="Ville ou boulodrome">
-<label for="category">Catégorie</label><select id="category"><option>Qualification</option><option>Concours</option><option>CDC</option><option>CDC – Amical</option><option>Alerte</option><option>Entraînement</option></select><div class="actions"><button class="primary" onclick="addEvent()">Publier l’événement</button></div>
+<div class="actions"><button class="primary" onclick="addEvent()">Publier l’événement</button></div>
 </div></dialog>
 <footer>BUT DE SALLEBOEUF · Bêta privée</footer>
 </div></main>
