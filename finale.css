@@ -1,0 +1,24 @@
+/* Interface finale : large zones tactiles et contraste personnalisé. */
+.final-tools,.final-filters,.final-content,#finalMenu{display:flex;flex-direction:column;gap:8px}
+.final-tools{flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:12px}
+.final-tools button{min-height:44px;font-size:15px;padding:8px 12px}
+.final-tools a,.final-card a,#finalDialog a{display:inline-block;color:#123d78;max-width:100%;overflow-wrap:anywhere;padding:8px 0}
+.final-filters label{margin:0;color:#142b49}
+.final-filters input,.final-filters select{display:block;min-height:46px}
+.final-card{padding:14px;border:1px solid #cbd8e8;border-radius:12px;background:#f8fbff;margin:8px 0;overflow-wrap:anywhere}
+.final-card p{margin:6px 0;white-space:pre-wrap}
+.final-body{white-space:pre-wrap}
+#finalDialog{max-height:88dvh;overflow:auto}
+#finalDialog textarea{min-height:90px;resize:vertical}
+#finalDialog button{margin:6px 0;min-height:44px}
+#finalDialog label input[type=checkbox]{width:24px;height:24px;vertical-align:middle;margin-left:12px}
+#finalDialog label{overflow-wrap:anywhere}
+#finalMenu button{text-align:left}
+#concours[data-restricted=true]{display:none}
+.high-contrast body,.high-contrast{background:white!important;color:#000!important}
+.high-contrast .card,.high-contrast .final-card{background:white!important;border:2px solid #152743!important;color:#000!important}
+.high-contrast .meta,.high-contrast .empty{color:#17243a!important}
+.high-contrast button.secondary{background:#e8eff7!important;color:#10243e!important;border:1px solid #122b49}
+.large .final-card,.large .final-filters,.large #finalDialog{font-size:20px}
+:focus-visible{outline:3px solid #c92535;outline-offset:3px}
+@media (max-width:420px){.final-tools button{flex:1 1 43%}#finalDialog{padding:14px!important}}
