@@ -22,3 +22,17 @@
 .large .final-card,.large .final-filters,.large #finalDialog{font-size:20px}
 :focus-visible{outline:3px solid #c92535;outline-offset:3px}
 @media (max-width:420px){.final-tools button{flex:1 1 43%}#finalDialog{padding:14px!important}}
+
+/* Calendrier officiel : typographie lisible, département et type distincts. */
+.official-group{margin:16px 0}.official-group[hidden],.official-event[hidden],.official-title[hidden]{display:none!important}
+.official-dept{font-size:18px;color:#123d78;margin:12px 0 6px;padding:8px 10px;border-bottom:3px solid #123d78;background:#f3f7fd;border-radius:8px 8px 0 0}
+#officialEventsList .official-event{padding:12px;margin:6px 0;border-radius:12px;border-left:5px solid #123d78;background:#fff;overflow-wrap:anywhere}
+#officialEventsList .official-event[data-event-type="Promotion"]{border-left-color:#248044;background:#e8f5eb}
+#officialEventsList .official-event[data-event-type="Provençal"]{border-left-color:#123d78;background:#fff4bf}
+#officialEventsList .official-event[data-event-type="Qualification"]{border-left-color:#c92535;background:#fff1f1}
+#officialEventsList .official-event[data-event-type="CDC"]{border-left-color:#7654a5;background:#f1eafa}
+.official-event-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.official-date{font-size:14px;color:#45617e;white-space:nowrap}
+.official-name,.official-format,.official-time,.official-warning{margin:5px 0}.official-name{font-weight:600}.official-format{color:#34445a}.official-time{font-weight:700;color:#982333}.official-warning{color:#6e4312;font-weight:600}
+.official-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.official-actions a,.official-coverage a{color:#123d78;padding:9px 0;display:block;min-height:44px}.official-actions button{min-height:44px;font-size:15px}
+.official-coverage{background:#f8fbff;padding:12px;border:1px solid #b5cbe4;border-radius:12px;margin:10px 0}.official-coverage summary{cursor:pointer;font-weight:700;color:#123d78}.official-coverage p,.official-foot{line-height:1.45;color:#34445a}.official-foot{font-size:14px}
+.official-extra{font-weight:600;color:#982333}.large .official-event,.large .official-dept{font-size:20px}
