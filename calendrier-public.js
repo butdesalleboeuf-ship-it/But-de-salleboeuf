@@ -1,5 +1,5 @@
 // Publication du calendrier : consultation seule, aucune écriture Supabase.
-import {calendarRecords} from './calendrier-2027.js?v=20261228';
+import {calendarRecords} from './calendrier-2027.js?v=20261228-2';
 const list=document.getElementById('eventsList');
 const app=document.getElementById('privateApp');
 const $=id=>document.getElementById(id);
