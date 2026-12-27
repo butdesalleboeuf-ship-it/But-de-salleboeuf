@@ -25,3 +25,13 @@
 #officialEventsList .official-event-head{flex-wrap:wrap}
 .large .official-filters label{font-size:19px}
 @media(max-width:360px){.official-filters{grid-template-columns:1fr}}
+
+/* Recherche explicite au-dessus du mois; aucun encadré entre le jour et ses concours. */
+#concours .official-search-box{background:#f8fbff;padding:12px 14px}
+.official-search-summary{font-weight:750;color:#123d78;cursor:pointer;min-height:44px;line-height:44px}
+.official-search-box .official-filters{margin-top:8px;padding:0;gap:12px}
+.official-search-box .official-filters button[type=submit]{background:#123d78;color:#fff;min-height:48px}
+#clubCalendarResults{margin:12px 0 8px;scroll-margin-top:120px}
+#officialEventsList .official-group{margin:0 0 14px}
+#officialEventsList .official-dept{margin:4px 0 6px}
+#officialCalendarFoot[hidden]{display:none!important}
