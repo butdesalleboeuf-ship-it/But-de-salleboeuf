@@ -24,14 +24,23 @@ Cette branche part de main au 20/12/2026, conserve la PWA, les icônes, les comp
 6. Seulement après accord de Quentin : fusionner la PR vers main. GitHub Pages republie ensuite la PWA. Garder la même URL et le manifeste.
 7. Créer une invitation pour chaque testeur avec l'e-mail exact, gratuitement. Vérifier l'activation après confirmation, le refus du lien réutilisé et révoqué.
 
-## Calendrier officiel
+## Calendrier officiel — relevé du 28 décembre 2026
 
-Le bouton Importer le calendrier propose 7 événements de janvier 2027, à vérifier avant publication, issus des pages officielles :
-- https://www.comitepetanquegironde.fr/en-savoir-plus/concours-seniors-decembre-2026-janvier-2027-165347
-- https://comitepetanquegironde.fr/en-savoir-plus/concours-veterans-decembre-2026-janvier-2027-135312
-- https://comitepetanquegironde.fr/en-savoir-plus/championnats-2027-161513 (championnats sous forme d'images, non importés).
+Le calendrier mensuel affiche les concours du club et le relevé des comités, dès la connexion, sans import dans la base. Il comporte 482 lignes de dates (76 CD33, 406 CD17), classées par comité d'origine et par date. Le lieu de certains championnats régionaux est hors département. Les points du calendrier tiennent compte des filtres jour/département/type. Les dates butoirs sont explicitement distinguées des rencontres, et les horaires ou lieux non précisés sont marqués à confirmer.
 
-Les dates des qualifications et autres départements doivent être vérifiées et ajoutées via l'import ; pas de dates fictives ni d'import en direct supposé. Format ; date;département;catégorie;ville/club;titre;URL;oui/non. Les lignes importées sont enregistrées individuellement; réimporter après correction ne crée pas de doublon pour une clef identique.
+- Gironde : concours seniors et vétérans de janvier, championnats/qualifications et CDC 2027, calendrier jeunes. Les concours ordinaires des mois suivants restent à ajouter à mesure de leur publication.
+  - https://www.comitepetanquegironde.fr/en-savoir-plus/concours-seniors-decembre-2026-janvier-2027-165347
+  - https://comitepetanquegironde.fr/en-savoir-plus/concours-veterans-decembre-2026-janvier-2027-135312
+  - https://comitepetanquegironde.fr/en-savoir-plus/championnats-2027-161513
+  - https://comitepetanquegironde.fr/en-savoir-plus/concours-et-championnats-jeunes-decembre-2026-annee-2027-148970
+- Charente-Maritime : 12 mois du calendrier officiel du comité, classeur du 21/12/2026. Annulations barrées, réunions administratives, lignes vides et concours B réservés aux perdants de poules ne sont pas des entrées autonomes.
+  - https://www.ffpjp-cd17.com/
+  - https://www.ffpjp-cd17.com/uploads/CAL%202027%20DEF%2021122026.xlsx
+- Landes : https://cd40petanque.sportsregions.fr/ annonce un calendrier 2027, mais le détail n'a pas pu être vérifié. Aucun événement CD40 non vérifié n'est importé. Le calendrier des comités n'est pas exhaustif pour tous les départements.
+
+Les événements officiels sont dans `calendrier-2027.js`. Pour les réviser, modifier les données à partir des publications officielles, contrôler les différences et la date du relevé, incrémenter la version de l'import dans `calendrier-officiel.js` puis celle du script dans `index.html`. Soumettre la modification à Quentin ; pas de synchronisation automatique externe. Les inscriptions réelles ne se créent pas automatiquement. Le propriétaire peut préparer un événement depuis une date puis le publier via l'éditeur après contrôle (migration finale requise pour ajouter la métadonnée officielle). Les entrées déjà publiées avec date/lieu/titre/catégorie identiques sont représentées par la carte du club. Les favoris synchronisés, les inscriptions et la météo conservent leurs règles actuelles.
+
+Contrôles effectués : syntaxe JavaScript, 482 identifiants uniques, dates et sources HTTPS valides, répartition CD33/CD17 sur 12 mois, trois événements des comités au 30/01/2027. À tester sur Samsung : navigation mensuelle, filtres, regroupements, préparation d'un ajout, permissions et affichage sur deux comptes. Pas de test navigateur complet ni d'activation de la base réelle à cette étape.
 
 ## Recette à deux comptes, sans données personnelles réelles
 
@@ -45,4 +54,4 @@ Les dates des qualifications et autres départements doivent être vérifiées e
 
 ## Limites avant lancement
 
-La migration n'est pas exécutée ni testée sur la base réelle. Les droits historiques et les conditions du fournisseur météo doivent être validés. Les notifications actuelles sont internes, pas des notifications push OS. La messagerie admin doit être actualisée dans son écran; pas de conversation privée membre-membre. Actualités modérées et liens HTTPS, pas de dépôt de photos privées. La demande acceptée reste à appliquer par Quentin. Aucun paiement ni vérification du numéro de téléphone. Les dates 2027 complètes, l'accès réel à deux comptes, le navigateur mobile et le rendu sur le Samsung restent à vérifier.
+La migration n'est pas exécutée ni testée sur la base réelle. Les droits historiques et les conditions du fournisseur météo doivent être validés. Les notifications actuelles sont internes, pas des notifications push OS. La messagerie admin doit être actualisée dans son écran; pas de conversation privée membre-membre. Actualités modérées et liens HTTPS, pas de dépôt de photos privées. La demande acceptée reste à appliquer par Quentin. Aucun paiement ni vérification du numéro de téléphone. Les dates manquantes 2027 et leur actualisation, l'accès réel à deux comptes, le navigateur mobile et le rendu sur le Samsung restent à vérifier.
