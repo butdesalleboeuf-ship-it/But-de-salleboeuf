@@ -7,7 +7,7 @@ const cal=document.createElement('section');cal.className='card';
 cal.innerHTML='<div class="cal-head"><button type="button" class="secondary" id="prevMonth" aria-label="Mois précédent">‹</button><strong id="calMonth"></strong><button type="button" class="secondary" id="nextMonth" aria-label="Mois suivant">›</button></div><div class="cal-grid" id="calGrid"></div><button type="button" class="secondary" id="calToday">Aujourd’hui</button>';
 list.before(cal);
 const heading=document.createElement('h3');list.before(heading);
-const empty=document.createElement('p');empty.className='empty';empty.textContent='Aucun concours enregistré pour cette journée.';list.after(empty);
+const empty=document.createElement('p');empty.className='empty';empty.textContent='Aucun concours enregistré dans les sources disponibles pour cette journée.';list.after(empty);
 const admin=document.getElementById('eventName')?.closest('.card');
 if(admin&&!document.getElementById('eventEditor')){const details=document.createElement('details');details.className='admin-events';const summary=document.createElement('summary');summary.textContent='Administration — ajouter un événement';admin.before(details);details.append(summary,admin);}
 const note=document.querySelector('#concours > p.empty');if(note)note.textContent='Sélectionnez une journée ou affichez les prochains concours.';
@@ -18,12 +18,14 @@ for(const el of document.querySelectorAll('.meta')){
 const m=el.textContent.match(/^(\d{4})-(\d{2})-(\d{2})/);
 if(m){el.dataset.date=m[0];el.textContent=el.textContent.replace(m[0],m[3]+'/'+m[2]+'/'+m[1]);}
 }
-const cards=[...list.children];
+const cards=[...list.children,...document.querySelectorAll('#officialEventsList [data-official-event]')];
 const isContest=c=>!['Alerte','Entraînement'].includes(c.dataset.category);
 const match=c=>!window.clubCalendarFilter||window.clubCalendarFilter(c);const dates=new Map();for(const c of cards.filter(c=>isContest(c)&&match(c))){const d=c.dataset.date||c.querySelector('.meta')?.dataset.date;if(d)dates.set(d,(dates.get(d)||0)+1);}
 for(const c of cards){const m=c.querySelector('.meta');if(m&&!c.dataset.category){c.dataset.category=m.textContent.split(' · ').at(-1);}}
 let count=0;
 for(const c of cards){c.hidden=!(isContest(c)&&match(c)&&(window.clubCalendarAll?((c.dataset.date||'')>=iso(new Date())):(c.dataset.date||c.querySelector('.meta')?.dataset.date)===selected));if(!c.hidden)count++;}
+for(const group of document.querySelectorAll('[data-official-group]'))group.hidden=!Array.from(group.querySelectorAll('[data-official-event]')).some(c=>!c.hidden);
+const officialTitle=document.querySelector('.official-title');if(officialTitle)officialTitle.hidden=!Array.from(document.querySelectorAll('[data-official-event]')).some(c=>!c.hidden);
 empty.hidden=count>0;
 heading.textContent=window.clubCalendarAll?'Prochains concours':new Date(selected+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 document.getElementById('calMonth').textContent=month.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
@@ -31,12 +33,12 @@ const grid=document.getElementById('calGrid');grid.replaceChildren();
 for(const day of ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']){const s=document.createElement('span');s.className='weekday';s.textContent=day;grid.append(s);}
 for(let i=0;i<(month.getDay()+6)%7;i++)grid.append(document.createElement('span'));
 const n=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
-for(let i=1;i<=n;i++){const date=iso(new Date(month.getFullYear(),month.getMonth(),i));const b=document.createElement('button');b.type='button';b.textContent=i;if([0,6].includes(new Date(month.getFullYear(),month.getMonth(),i).getDay()))b.classList.add('weekend');b.setAttribute('aria-pressed',String(date===selected));b.setAttribute('aria-label',date+(dates.has(date)?' — concours disponibles':''));if(dates.has(date)){const dots=document.createElement('span');dots.className='cal-dots';dots.textContent='●'.repeat(Math.min(5,dates.get(date)))+(dates.get(date)>5?'+':'');b.append(dots);}b.onclick=()=>{window.clubCalendarAll=false;selected=date;format();};grid.append(b);}
+for(let i=1;i<=n;i++){const date=iso(new Date(month.getFullYear(),month.getMonth(),i));const b=document.createElement('button');b.type='button';b.textContent=i;if([0,6].includes(new Date(month.getFullYear(),month.getMonth(),i).getDay()))b.classList.add('weekend');b.setAttribute('aria-pressed',String(date===selected));b.setAttribute('aria-label',date+(dates.has(date)?' — '+dates.get(date)+' concours ou échéances':''));if(dates.has(date)){const dots=document.createElement('span');dots.className='cal-dots';dots.textContent='●'.repeat(Math.min(5,dates.get(date)))+(dates.get(date)>5?'+':'');b.append(dots);}b.onclick=()=>{window.clubCalendarAll=false;const mode=document.getElementById('clubFilterMode');if(mode)mode.value='day';selected=date;format();};grid.append(b);}
 }
-function move(n){window.clubCalendarAll=false;month=new Date(month.getFullYear(),month.getMonth()+n,1);selected=iso(month);format();}
+function move(n){window.clubCalendarAll=false;const mode=document.getElementById('clubFilterMode');if(mode)mode.value='day';month=new Date(month.getFullYear(),month.getMonth()+n,1);selected=iso(month);format();}
 document.getElementById('prevMonth').onclick=()=>move(-1);
 document.getElementById('nextMonth').onclick=()=>move(1);
-document.getElementById('calToday').onclick=()=>{window.clubCalendarAll=false;const d=new Date();month=new Date(d.getFullYear(),d.getMonth(),1);selected=iso(d);format();};
+document.getElementById('calToday').onclick=()=>{window.clubCalendarAll=false;const mode=document.getElementById('clubFilterMode');if(mode)mode.value='day';const d=new Date();month=new Date(d.getFullYear(),d.getMonth(),1);selected=iso(d);format();};
 for(const id of ['eventsList','homeEvents','alertsList','cdcList']){const el=document.getElementById(id);if(el)new MutationObserver(format).observe(el,{childList:true,subtree:true});}
 window.clubReformat=()=>format();
 format();
