@@ -40,7 +40,7 @@ function addFilters(){
   const id=c.dataset.eventId,dept=c.dataset.department||'unknown';
   return (!q.value||normalize(c.dataset.place+' '+c.dataset.title).includes(normalize(q.value)))&&(!dep.value||dep.value===dept)&&(!cat.value||cat.value===c.dataset.category)&&(mode.value!=='fav'||state.favs.has(id));
  };
- const apply=()=>{window.clubCalendarAll=mode.value!=='day'||!!q.value||!!dep.value||!!cat.value;window.clubReformat?.()};
+ const apply=()=>{window.clubCalendarAll=mode.value!=='day';window.clubReformat?.()};
  [q,dep,cat,mode].forEach(i=>i.addEventListener('input',apply));
  btn(f,'Réinitialiser les filtres',()=>{q.value=dep.value=cat.value='';mode.value='day';apply()});
  f.addEventListener('change',apply);
@@ -161,7 +161,7 @@ const data2027=[
  ['2027-01-30','Promotion','Canéjan','Concours promotion – Boule Canéjanaise',seniorSource],
  ['2027-01-30','Concours','Bassens','Challenge Christian Orgueil',seniorSource]
 ].map(([date,category,place,title,source])=>({date,category,place,title,department:'33',source,major:false}));
-window.finalOpenSources=()=>{const d=panel('Calendriers officiels','calendar');if(!d)return;safeLink(d,'https://comitepetanquegironde.fr/','Comité 33 — Gironde');d.append(el('p',''));safeLink(d,'https://comitepetanquegironde.fr/en-savoir-plus/championnats-2027-161513','Championnats 2027');d.append(el('p',''));safeLink(d,seniorSource,'Concours seniors janvier 2027');d.append(el('p',''));safeLink(d,veteranSource,'Concours vétérans janvier 2027');note(d,'Les autres départements sont à importer depuis leurs calendriers officiels. Aucune date ne doit être publiée sans source vérifiée.')};
+window.finalOpenSources=()=>{const d=panel('Calendriers officiels','calendar');if(!d)return;safeLink(d,'https://comitepetanquegironde.fr/','Comité 33 — Gironde');d.append(el('p',''));safeLink(d,'https://comitepetanquegironde.fr/en-savoir-plus/championnats-2027-161513','Championnats 2027');d.append(el('p',''));safeLink(d,seniorSource,'Concours seniors janvier 2027');d.append(el('p',''));safeLink(d,veteranSource,'Concours vétérans janvier 2027');d.append(el('p',''));safeLink(d,'https://www.ffpjp-cd17.com/','Comité 17 — Charente-Maritime');d.append(el('p',''));safeLink(d,'https://cd40petanque.sportsregions.fr/','Comité 40 — Landes');note(d,'Calendrier indicatif : vérifiez toute modification auprès des comités. Le département 40 reste à compléter.')};
 const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
 function parseRows(text){
  return text.trim().split(/\r?\n/).filter(Boolean).map((line,i)=>{const [date,department,category,place,title,source,major='non',...rest]=line.split(';').map(s=>s.trim());if(rest.length||!validDate(date)||!/^\d{2}$/.test(department)||!cats.includes(category)||!place||!title||!source?.startsWith('https://')||!['oui','non'].includes(major))throw Error('Ligne '+(i+1)+' invalide.');return {date,department,category,place,title,source,major:major==='oui'}})
@@ -195,6 +195,7 @@ async function openWeather(place='',date=iso()){
  btn(d,'Rechercher les prévisions',choose,true);safeLink(d,'https://meteofrance.com/','Météo-France');
 }
 window.finalOpenWeather=()=>openWeather('Salleboeuf',iso());
+window.finalWeatherFor=(place,day)=>openWeather(place,day);
 const oldDetail=window.openClubSection;
 window.openClubSection=function(i){oldDetail?.(i);if(i===1)fillTeams($('finalTeams')).catch(e=>note($('finalTeams'),e.message));if(i===2)fillStats($('finalStats')).catch(e=>note($('finalStats'),e.message));if(i===3){const n=$('finalDocuments');n.replaceChildren();note(n,'Les liens vers documents et photos du club sont dans les actualités approuvées.');btn(n,'Ouvrir les actualités',window.finalOpenSocial);}if(i===4){const n=$('finalPartners');n.replaceChildren();note(n,'Découvrez les joueurs qui recherchent des partenaires. Contactez un admin pour organiser un déplacement.');btn(n,'Voir les recherches',window.finalPartnerList);}};
 const persistAccess=()=>{try{localStorage.setItem('club-ui-large',String(document.body.classList.contains('large')));localStorage.setItem('club-ui-contrast',String(document.body.classList.contains('high-contrast')))}catch{}};
